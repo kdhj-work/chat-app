@@ -1,5 +1,5 @@
-import Pusher from 'pusher-js';
-import { getToken } from './api';
+import Pusher from "pusher-js";
+import { getToken } from "./api";
 
 const env = import.meta.env;
 
@@ -8,9 +8,12 @@ const env = import.meta.env;
 function options() {
     const auth = {
         channelAuthorization: {
-            endpoint: '/api/broadcasting/auth',
-            transport: 'ajax',
-            headersProvider: () => ({ Authorization: `Bearer ${getToken()}`, Accept: 'application/json' }),
+            endpoint: "/api/broadcasting/auth",
+            transport: "ajax",
+            headersProvider: () => ({
+                Authorization: `Bearer ${getToken()}`,
+                Accept: "application/json",
+            }),
         },
     };
 
@@ -19,15 +22,15 @@ function options() {
     }
 
     if (env.VITE_REVERB_APP_KEY) {
-        const tls = (env.VITE_REVERB_SCHEME ?? 'https') === 'https';
+        const tls = (env.VITE_REVERB_SCHEME ?? "https") === "https";
         return {
             key: env.VITE_REVERB_APP_KEY,
-            cluster: '', // required by pusher-js, unused by Reverb
+            cluster: "", // required by pusher-js, unused by Reverb
             wsHost: env.VITE_REVERB_HOST ?? window.location.hostname,
             wsPort: Number(env.VITE_REVERB_PORT ?? 80),
             wssPort: Number(env.VITE_REVERB_PORT ?? 443),
             forceTLS: tls,
-            enabledTransports: ['ws', 'wss'],
+            enabledTransports: ["ws", "wss"],
             ...auth,
         };
     }
@@ -41,7 +44,7 @@ let pusher;
 function client() {
     if (pusher === undefined) {
         const o = options();
-        if (!o) console.warn('Real-time disabled: set VITE_REVERB_APP_KEY or VITE_PUSHER_APP_KEY.');
+        if (!o) console.warn("Real-time disabled: set VITE_REVERB_APP_KEY or VITE_PUSHER_APP_KEY.");
         pusher = o ? new Pusher(o.key, o) : null;
     }
     return pusher;
@@ -54,10 +57,10 @@ export function subscribeToRoom(roomId, onMessage) {
 
     const name = `private-chat.${roomId}`;
     const channel = c.subscribe(name);
-    channel.bind('message.sent', onMessage);
+    channel.bind("message.sent", onMessage);
 
     return () => {
-        channel.unbind('message.sent', onMessage);
+        channel.unbind("message.sent", onMessage);
         c.unsubscribe(name);
     };
 }
@@ -89,16 +92,16 @@ export function joinRoomPresence(roomId, { onMembers = () => {}, onTyping = () =
     };
 
     const bindings = {
-        'pusher:subscription_succeeded': emitMembers,
-        'pusher:member_added': emitMembers,
-        'pusher:member_removed': emitMembers,
-        'client-typing': onTypingEvent,
+        "pusher:subscription_succeeded": emitMembers,
+        "pusher:member_added": emitMembers,
+        "pusher:member_removed": emitMembers,
+        "client-typing": onTypingEvent,
     };
     Object.entries(bindings).forEach(([event, fn]) => channel.bind(event, fn));
 
     return {
         typing() {
-            if (channel.subscribed) channel.trigger('client-typing', {});
+            if (channel.subscribed) channel.trigger("client-typing", {});
         },
         leave() {
             Object.entries(bindings).forEach(([event, fn]) => channel.unbind(event, fn));
@@ -111,13 +114,13 @@ export function joinRoomPresence(roomId, { onMembers = () => {}, onTyping = () =
 export function onConnectionState(cb) {
     const c = client();
     if (!c) {
-        cb('offline');
+        cb("offline");
         return () => {};
     }
 
     const conn = c.connection;
     const handler = (s) => cb(s.current);
-    conn.bind('state_change', handler);
+    conn.bind("state_change", handler);
     cb(conn.state);
-    return () => conn.unbind('state_change', handler);
+    return () => conn.unbind("state_change", handler);
 }

@@ -17,7 +17,9 @@ class SendMessageTest extends TestCase
     use RefreshDatabase;
 
     private RecordingBroadcaster $sockets;
+
     private Room $room;
+
     private User $ann;
 
     protected function setUp(): void

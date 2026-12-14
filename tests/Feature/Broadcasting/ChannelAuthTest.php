@@ -18,6 +18,7 @@ class ChannelAuthTest extends TestCase
     private const SOCKET_ID = '1234.5678';
 
     private User $ann;
+
     private Room $room;
 
     protected function setUp(): void

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Room;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 class RoomController extends Controller
@@ -11,7 +12,7 @@ class RoomController extends Controller
     /**
      * List chat rooms.
      */
-    public function view(Request $request)
+    public function view(Request $request): JsonResponse
     {
         $rooms = Room::query()
             ->select([
@@ -39,7 +40,7 @@ class RoomController extends Controller
     /**
      * Create a chat room.
      */
-    public function create(Request $request)
+    public function create(Request $request): JsonResponse
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',

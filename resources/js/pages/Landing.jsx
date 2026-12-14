@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from "react-router-dom";
 
 export default function Landing() {
     return (
@@ -6,8 +6,12 @@ export default function Landing() {
             <h1>Chat</h1>
             <p className="muted">Public rooms. Real-time messages.</p>
             <div className="row">
-                <Link className="btn primary" to="/signup">Sign up</Link>
-                <Link className="btn" to="/login">Log in</Link>
+                <Link className="btn primary" to="/signup">
+                    Sign up
+                </Link>
+                <Link className="btn" to="/login">
+                    Log in
+                </Link>
             </div>
         </main>
     );

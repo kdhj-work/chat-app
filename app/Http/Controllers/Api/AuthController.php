@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
@@ -11,7 +12,7 @@ use Illuminate\Validation\ValidationException;
 class AuthController extends Controller
 {
     /** POST /api/register */
-    public function register(Request $request)
+    public function register(Request $request): JsonResponse
     {
         $this->normalizeEmail($request);
 
@@ -31,7 +32,7 @@ class AuthController extends Controller
     }
 
     /** POST /api/login */
-    public function login(Request $request)
+    public function login(Request $request): JsonResponse
     {
         $this->normalizeEmail($request);
 
@@ -52,7 +53,7 @@ class AuthController extends Controller
     }
 
     /** POST /api/logout */
-    public function logout(Request $request)
+    public function logout(Request $request): JsonResponse
     {
         $request->user()->currentAccessToken()->delete();
 
@@ -60,7 +61,7 @@ class AuthController extends Controller
     }
 
     /** GET /api/me */
-    public function me(Request $request)
+    public function me(Request $request): JsonResponse
     {
         $u = $request->user();
 
@@ -79,6 +80,7 @@ class AuthController extends Controller
         }
     }
 
+    /** @return array{token: string, user: array{id: int, name: string, email: string}} */
     private function payload(User $user): array
     {
         return [
@@ -87,4 +89,3 @@ class AuthController extends Controller
         ];
     }
 }
-

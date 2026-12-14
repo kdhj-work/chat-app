@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\MessageResource;
 use App\Models\Message;
 use App\Models\Room;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 /**
@@ -15,7 +16,7 @@ use Illuminate\Http\Request;
 class MessageController extends Controller
 {
     /** GET /api/rooms/{room}/messages  (latest 50, oldest first) */
-    public function index(Room $room)
+    public function index(Room $room): JsonResponse
     {
         $messages = Message::query()
             ->where('room_id', $room->id)
@@ -33,7 +34,7 @@ class MessageController extends Controller
     }
 
     /** POST /api/rooms/{room}/messages */
-    public function store(Request $request, Room $room)
+    public function store(Request $request, Room $room): JsonResponse
     {
         $validated = $request->validate([
             'message' => ['bail', 'required', 'string', 'max:2000', function (string $attribute, string $value, \Closure $fail) use ($request, $room) {
@@ -66,4 +67,3 @@ class MessageController extends Controller
         return response()->json(['data' => (new MessageResource($message))->resolve()], 201);
     }
 }
-

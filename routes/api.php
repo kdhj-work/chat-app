@@ -20,4 +20,3 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/rooms/{room}/messages', [MessageController::class, 'index']);
     Route::post('/rooms/{room}/messages', [MessageController::class, 'store'])->middleware('throttle:60,1');
 });
-

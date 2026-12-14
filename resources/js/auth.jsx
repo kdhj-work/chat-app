@@ -1,5 +1,5 @@
-import { createContext, useContext, useEffect, useState } from 'react';
-import { api, getToken, setToken } from './api';
+import { createContext, useContext, useEffect, useState } from "react";
+import { api, getToken, setToken } from "./api";
 
 const AuthContext = createContext(null);
 export const useAuth = () => useContext(AuthContext);
@@ -11,14 +11,14 @@ export function AuthProvider({ children }) {
     // Restore the session from a saved token.
     useEffect(() => {
         if (!getToken()) return;
-        api('/me')
+        api("/me")
             .then((d) => setUser(d.user))
             .catch(() => setToken(null))
             .finally(() => setLoading(false));
     }, []);
 
     const authenticate = async (path, body) => {
-        const d = await api(path, { method: 'POST', body });
+        const d = await api(path, { method: "POST", body });
         setToken(d.token);
         setUser(d.user);
     };
@@ -26,10 +26,14 @@ export function AuthProvider({ children }) {
     const value = {
         user,
         loading,
-        login: (email, password) => authenticate('/login', { email, password }),
-        register: (name, email, password) => authenticate('/register', { name, email, password }),
+        login: (email, password) => authenticate("/login", { email, password }),
+        register: (name, email, password) => authenticate("/register", { name, email, password }),
         logout: async () => {
-            try { await api('/logout', { method: 'POST' }); } catch { /* token may already be invalid */ }
+            try {
+                await api("/logout", { method: "POST" });
+            } catch {
+                /* token may already be invalid */
+            }
             setToken(null);
             setUser(null);
         },

@@ -24,7 +24,7 @@ class MessageSent implements ShouldBroadcastNow
     /** Whether this message's broadcast payload fits the transport's size limit. */
     public static function fitsTransport(Message $message): bool
     {
-        return strlen(json_encode((new static($message))->broadcastWith())) <= self::MAX_PAYLOAD_BYTES;
+        return strlen(json_encode((new self($message))->broadcastWith(), JSON_THROW_ON_ERROR)) <= self::MAX_PAYLOAD_BYTES;
     }
 
     public function __construct(public Message $message)
@@ -35,7 +35,7 @@ class MessageSent implements ShouldBroadcastNow
     public function broadcastOn(): array
     {
         // Pusher channel name: "private-chat.{roomId}"
-        return [new PrivateChannel('chat.' . $this->message->room_id)];
+        return [new PrivateChannel('chat.'.$this->message->room_id)];
     }
 
     public function broadcastAs(): string
@@ -43,6 +43,7 @@ class MessageSent implements ShouldBroadcastNow
         return 'message.sent';
     }
 
+    /** @return array<string, mixed> */
     public function broadcastWith(): array
     {
         return (new MessageResource($this->message))->resolve();

@@ -3,8 +3,8 @@
 namespace Tests;
 
 use App\Models\User;
-use Illuminate\Broadcasting\BroadcastManager;
 use Illuminate\Broadcasting\Broadcasters\Broadcaster;
+use Illuminate\Broadcasting\BroadcastManager;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 use Illuminate\Support\Facades\Broadcast;
 use Tests\Support\RecordingBroadcaster;
@@ -13,6 +13,7 @@ abstract class TestCase extends BaseTestCase
 {
     /** Credentials for the real Reverb (Pusher protocol) driver used in channel-auth tests. */
     protected const SOCKET_KEY = 'test-key';
+
     protected const SOCKET_SECRET = 'test-secret';
 
     /**

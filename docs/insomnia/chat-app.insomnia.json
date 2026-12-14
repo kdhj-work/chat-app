@@ -1,638 +1,638 @@
 {
-  "_type": "export",
-  "__export_format": 4,
-  "__export_date": "2026-12-14T00:00:00.000Z",
-  "__export_source": "chat-app.generator",
-  "resources": [
-    {
-      "_id": "wrk_chatapp",
-      "_type": "workspace",
-      "parentId": null,
-      "scope": "collection",
-      "name": "Chat App API",
-      "description": "All endpoints of the Chat App Laravel API.\n\nQuick start: pick an environment (top left), run Auth → Register once, then Auth → Login. Every other request reuses the token from the last Login response automatically. Run Rooms → Create room to set room_id.",
-      "created": 1797206400000,
-      "modified": 1797206400000
-    },
-    {
-      "_id": "env_chatapp_base",
-      "_type": "environment",
-      "parentId": "wrk_chatapp",
-      "name": "Base Environment",
-      "created": 1797206400000,
-      "modified": 1797206400000,
-      "data": {
-        "base_url": "http://localhost:8000",
-        "name": "Ann Lee",
-        "email": "ann@example.com",
-        "password": "correct-horse",
-        "token": "{% response 'body', 'req_login', 'b64::JC50b2tlbg==::46b', 'never', 60 %}",
-        "room_id": "{% response 'body', 'req_room_create', 'b64::JC5kYXRhLmlk::46b', 'never', 60 %}",
-        "socket_id": "1234.5678"
-      }
-    },
-    {
-      "_id": "env_local",
-      "_type": "environment",
-      "parentId": "env_chatapp_base",
-      "name": "Local (Docker)",
-      "color": "#2e6f8e",
-      "isPrivate": false,
-      "created": 1797206400000,
-      "modified": 1797206400000,
-      "data": {
-        "base_url": "http://localhost:8000"
-      }
-    },
-    {
-      "_id": "env_production",
-      "_type": "environment",
-      "parentId": "env_chatapp_base",
-      "name": "Production",
-      "color": "#e3120b",
-      "isPrivate": false,
-      "created": 1797206400000,
-      "modified": 1797206400000,
-      "data": {
-        "base_url": "https://your-project.vercel.app"
-      }
-    },
-    {
-      "_id": "fld_auth",
-      "_type": "request_group",
-      "parentId": "wrk_chatapp",
-      "name": "Auth",
-      "description": "Sign up, sign in, current user, sign out. Register and Login are limited to 10 requests a minute per client (shared).",
-      "environment": {},
-      "metaSortKey": 0,
-      "created": 1797206400000,
-      "modified": 1797206400000
-    },
-    {
-      "_id": "req_register",
-      "_type": "request",
-      "parentId": "fld_auth",
-      "name": "Register",
-      "method": "POST",
-      "url": "{{ _.base_url }}/api/register",
-      "body": {
-        "mimeType": "application/json",
-        "text": "{\n  \"name\": \"{{ _.name }}\",\n  \"email\": \"{{ _.email }}\",\n  \"password\": \"{{ _.password }}\"\n}"
-      },
-      "headers": [
+    "_type": "export",
+    "__export_format": 4,
+    "__export_date": "2026-12-14T00:00:00.000Z",
+    "__export_source": "chat-app.generator",
+    "resources": [
         {
-          "name": "Accept",
-          "value": "application/json"
+            "_id": "wrk_chatapp",
+            "_type": "workspace",
+            "parentId": null,
+            "scope": "collection",
+            "name": "Chat App API",
+            "description": "All endpoints of the Chat App Laravel API.\n\nQuick start: pick an environment (top left), run Auth → Register once, then Auth → Login. Every other request reuses the token from the last Login response automatically. Run Rooms → Create room to set room_id.",
+            "created": 1797206400000,
+            "modified": 1797206400000
         },
         {
-          "name": "Content-Type",
-          "value": "application/json"
-        }
-      ],
-      "parameters": [],
-      "authentication": {},
-      "description": "Creates an account and returns a token. **201** `{token, user}`. **422** on validation errors (name ≤ 255, valid unique email ≤ 255, password ≥ 8). Email is trimmed and lower-cased. Run once; afterwards use Login.",
-      "metaSortKey": 1,
-      "settingEncodeUrl": true,
-      "settingFollowRedirects": "global",
-      "created": 1797206400000,
-      "modified": 1797206400000
-    },
-    {
-      "_id": "req_login",
-      "_type": "request",
-      "parentId": "fld_auth",
-      "name": "Login",
-      "method": "POST",
-      "url": "{{ _.base_url }}/api/login",
-      "body": {
-        "mimeType": "application/json",
-        "text": "{\n  \"email\": \"{{ _.email }}\",\n  \"password\": \"{{ _.password }}\"\n}"
-      },
-      "headers": [
-        {
-          "name": "Accept",
-          "value": "application/json"
+            "_id": "env_chatapp_base",
+            "_type": "environment",
+            "parentId": "wrk_chatapp",
+            "name": "Base Environment",
+            "created": 1797206400000,
+            "modified": 1797206400000,
+            "data": {
+                "base_url": "http://localhost:8000",
+                "name": "Ann Lee",
+                "email": "ann@example.com",
+                "password": "correct-horse",
+                "token": "{% response 'body', 'req_login', 'b64::JC50b2tlbg==::46b', 'never', 60 %}",
+                "room_id": "{% response 'body', 'req_room_create', 'b64::JC5kYXRhLmlk::46b', 'never', 60 %}",
+                "socket_id": "1234.5678"
+            }
         },
         {
-          "name": "Content-Type",
-          "value": "application/json"
-        }
-      ],
-      "parameters": [],
-      "authentication": {},
-      "description": "**200** `{token, user}`; each call issues a new token (a new \"device\"). **422** \"The provided credentials are incorrect.\" for both a wrong password and an unknown email. The environment's `token` is read from this request's last response.",
-      "metaSortKey": 2,
-      "settingEncodeUrl": true,
-      "settingFollowRedirects": "global",
-      "created": 1797206400000,
-      "modified": 1797206400000
-    },
-    {
-      "_id": "req_me",
-      "_type": "request",
-      "parentId": "fld_auth",
-      "name": "Current user",
-      "method": "GET",
-      "url": "{{ _.base_url }}/api/me",
-      "body": {},
-      "headers": [
-        {
-          "name": "Accept",
-          "value": "application/json"
-        }
-      ],
-      "parameters": [],
-      "authentication": {
-        "type": "bearer",
-        "token": "{{ _.token }}",
-        "prefix": "Bearer"
-      },
-      "description": "**200** `{user: {id, name, email}}`. **401** without a valid token.",
-      "metaSortKey": 3,
-      "settingEncodeUrl": true,
-      "settingFollowRedirects": "global",
-      "created": 1797206400000,
-      "modified": 1797206400000
-    },
-    {
-      "_id": "req_logout",
-      "_type": "request",
-      "parentId": "fld_auth",
-      "name": "Logout",
-      "method": "POST",
-      "url": "{{ _.base_url }}/api/logout",
-      "body": {},
-      "headers": [
-        {
-          "name": "Accept",
-          "value": "application/json"
-        }
-      ],
-      "parameters": [],
-      "authentication": {
-        "type": "bearer",
-        "token": "{{ _.token }}",
-        "prefix": "Bearer"
-      },
-      "description": "Revokes only the token used for this request. **200** `{message: \"Logged out\"}`. Run Login again afterwards.",
-      "metaSortKey": 4,
-      "settingEncodeUrl": true,
-      "settingFollowRedirects": "global",
-      "created": 1797206400000,
-      "modified": 1797206400000
-    },
-    {
-      "_id": "fld_rooms",
-      "_type": "request_group",
-      "parentId": "wrk_chatapp",
-      "name": "Rooms",
-      "description": "Every signed-in user can see and create every room.",
-      "environment": {},
-      "metaSortKey": 5,
-      "created": 1797206400000,
-      "modified": 1797206400000
-    },
-    {
-      "_id": "req_room_list",
-      "_type": "request",
-      "parentId": "fld_rooms",
-      "name": "List rooms",
-      "method": "GET",
-      "url": "{{ _.base_url }}/api/rooms?page=1",
-      "body": {},
-      "headers": [
-        {
-          "name": "Accept",
-          "value": "application/json"
-        }
-      ],
-      "parameters": [],
-      "authentication": {
-        "type": "bearer",
-        "token": "{{ _.token }}",
-        "prefix": "Bearer"
-      },
-      "description": "Newest first, 10 per page. **200** `{message, data: [{id, name, description, created_at}], meta: {current_page, per_page, total, last_page}}`. A page past the end returns an empty list.",
-      "metaSortKey": 6,
-      "settingEncodeUrl": true,
-      "settingFollowRedirects": "global",
-      "created": 1797206400000,
-      "modified": 1797206400000
-    },
-    {
-      "_id": "req_room_create",
-      "_type": "request",
-      "parentId": "fld_rooms",
-      "name": "Create room",
-      "method": "POST",
-      "url": "{{ _.base_url }}/api/rooms",
-      "body": {
-        "mimeType": "application/json",
-        "text": "{\n  \"name\": \"Release planning\",\n  \"description\": \"Ship dates and blockers\"\n}"
-      },
-      "headers": [
-        {
-          "name": "Accept",
-          "value": "application/json"
+            "_id": "env_local",
+            "_type": "environment",
+            "parentId": "env_chatapp_base",
+            "name": "Local (Docker)",
+            "color": "#2e6f8e",
+            "isPrivate": false,
+            "created": 1797206400000,
+            "modified": 1797206400000,
+            "data": {
+                "base_url": "http://localhost:8000"
+            }
         },
         {
-          "name": "Content-Type",
-          "value": "application/json"
-        }
-      ],
-      "parameters": [],
-      "authentication": {
-        "type": "bearer",
-        "token": "{{ _.token }}",
-        "prefix": "Bearer"
-      },
-      "description": "**201** `{message, data: {id, name, description, created_at}}`. name required, ≤ 255; description optional, ≤ 1,000 (blank becomes null). The environment's `room_id` is read from this request's last response.",
-      "metaSortKey": 7,
-      "settingEncodeUrl": true,
-      "settingFollowRedirects": "global",
-      "created": 1797206400000,
-      "modified": 1797206400000
-    },
-    {
-      "_id": "fld_messages",
-      "_type": "request_group",
-      "parentId": "wrk_chatapp",
-      "name": "Messages",
-      "description": "Reading and posting in a room. Posting also broadcasts `message.sent` on `private-chat.{room_id}`.",
-      "environment": {},
-      "metaSortKey": 8,
-      "created": 1797206400000,
-      "modified": 1797206400000
-    },
-    {
-      "_id": "req_msg_list",
-      "_type": "request",
-      "parentId": "fld_messages",
-      "name": "List messages",
-      "method": "GET",
-      "url": "{{ _.base_url }}/api/rooms/{{ _.room_id }}/messages",
-      "body": {},
-      "headers": [
-        {
-          "name": "Accept",
-          "value": "application/json"
-        }
-      ],
-      "parameters": [],
-      "authentication": {
-        "type": "bearer",
-        "token": "{{ _.token }}",
-        "prefix": "Bearer"
-      },
-      "description": "The room and its latest 50 messages, oldest first. **200** `{room: {id, name, description}, data: [{id, room_id, user: {id, name}, message, created_at}]}`. **404** for an unknown room.",
-      "metaSortKey": 9,
-      "settingEncodeUrl": true,
-      "settingFollowRedirects": "global",
-      "created": 1797206400000,
-      "modified": 1797206400000
-    },
-    {
-      "_id": "req_msg_send",
-      "_type": "request",
-      "parentId": "fld_messages",
-      "name": "Send message",
-      "method": "POST",
-      "url": "{{ _.base_url }}/api/rooms/{{ _.room_id }}/messages",
-      "body": {
-        "mimeType": "application/json",
-        "text": "{\n  \"message\": \"Hello everyone!\"\n}"
-      },
-      "headers": [
-        {
-          "name": "Accept",
-          "value": "application/json"
+            "_id": "env_production",
+            "_type": "environment",
+            "parentId": "env_chatapp_base",
+            "name": "Production",
+            "color": "#e3120b",
+            "isPrivate": false,
+            "created": 1797206400000,
+            "modified": 1797206400000,
+            "data": {
+                "base_url": "https://your-project.vercel.app"
+            }
         },
         {
-          "name": "Content-Type",
-          "value": "application/json"
-        }
-      ],
-      "parameters": [],
-      "authentication": {
-        "type": "bearer",
-        "token": "{{ _.token }}",
-        "prefix": "Bearer"
-      },
-      "description": "**201** `{data: {id, room_id, user, message, created_at}}`. message required, ≤ 2,000 characters and must fit the 10 KB live-delivery limit (about 1,600 Korean characters or 800 emoji), else **422**. Limited to 60 a minute per user (**429**). Author and room come from the token and URL, never the body.",
-      "metaSortKey": 10,
-      "settingEncodeUrl": true,
-      "settingFollowRedirects": "global",
-      "created": 1797206400000,
-      "modified": 1797206400000
-    },
-    {
-      "_id": "fld_broadcasting",
-      "_type": "request_group",
-      "parentId": "wrk_chatapp",
-      "name": "Broadcasting",
-      "description": "What pusher-js calls before joining a private or presence channel. Sent form-encoded. Normally the browser does this; these requests let you inspect the signatures.",
-      "environment": {},
-      "metaSortKey": 11,
-      "created": 1797206400000,
-      "modified": 1797206400000
-    },
-    {
-      "_id": "req_auth_private",
-      "_type": "request",
-      "parentId": "fld_broadcasting",
-      "name": "Authorize message channel",
-      "method": "POST",
-      "url": "{{ _.base_url }}/api/broadcasting/auth",
-      "body": {
-        "mimeType": "application/x-www-form-urlencoded",
-        "params": [
-          {
-            "name": "socket_id",
-            "value": "{{ _.socket_id }}"
-          },
-          {
-            "name": "channel_name",
-            "value": "private-chat.{{ _.room_id }}"
-          }
-        ]
-      },
-      "headers": [
-        {
-          "name": "Accept",
-          "value": "application/json"
+            "_id": "fld_auth",
+            "_type": "request_group",
+            "parentId": "wrk_chatapp",
+            "name": "Auth",
+            "description": "Sign up, sign in, current user, sign out. Register and Login are limited to 10 requests a minute per client (shared).",
+            "environment": {},
+            "metaSortKey": 0,
+            "created": 1797206400000,
+            "modified": 1797206400000
         },
         {
-          "name": "Content-Type",
-          "value": "application/x-www-form-urlencoded"
-        }
-      ],
-      "parameters": [],
-      "authentication": {
-        "type": "bearer",
-        "token": "{{ _.token }}",
-        "prefix": "Bearer"
-      },
-      "description": "**200** `{auth: \"key:signature\"}`. **403** for an unknown room or channel. **422** for a malformed socket_id (format `digits.digits`).",
-      "metaSortKey": 12,
-      "settingEncodeUrl": true,
-      "settingFollowRedirects": "global",
-      "created": 1797206400000,
-      "modified": 1797206400000
-    },
-    {
-      "_id": "req_auth_presence",
-      "_type": "request",
-      "parentId": "fld_broadcasting",
-      "name": "Authorize presence channel",
-      "method": "POST",
-      "url": "{{ _.base_url }}/api/broadcasting/auth",
-      "body": {
-        "mimeType": "application/x-www-form-urlencoded",
-        "params": [
-          {
-            "name": "socket_id",
-            "value": "{{ _.socket_id }}"
-          },
-          {
-            "name": "channel_name",
-            "value": "presence-room.{{ _.room_id }}"
-          }
-        ]
-      },
-      "headers": [
-        {
-          "name": "Accept",
-          "value": "application/json"
+            "_id": "req_register",
+            "_type": "request",
+            "parentId": "fld_auth",
+            "name": "Register",
+            "method": "POST",
+            "url": "{{ _.base_url }}/api/register",
+            "body": {
+                "mimeType": "application/json",
+                "text": "{\n  \"name\": \"{{ _.name }}\",\n  \"email\": \"{{ _.email }}\",\n  \"password\": \"{{ _.password }}\"\n}"
+            },
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "parameters": [],
+            "authentication": {},
+            "description": "Creates an account and returns a token. **201** `{token, user}`. **422** on validation errors (name ≤ 255, valid unique email ≤ 255, password ≥ 8). Email is trimmed and lower-cased. Run once; afterwards use Login.",
+            "metaSortKey": 1,
+            "settingEncodeUrl": true,
+            "settingFollowRedirects": "global",
+            "created": 1797206400000,
+            "modified": 1797206400000
         },
         {
-          "name": "Content-Type",
-          "value": "application/x-www-form-urlencoded"
-        }
-      ],
-      "parameters": [],
-      "authentication": {
-        "type": "bearer",
-        "token": "{{ _.token }}",
-        "prefix": "Bearer"
-      },
-      "description": "Used for typing and \"who's here\". **200** `{auth, channel_data}`; channel_data is `{user_id, user_info: {id, name}}` for the token's owner.",
-      "metaSortKey": 13,
-      "settingEncodeUrl": true,
-      "settingFollowRedirects": "global",
-      "created": 1797206400000,
-      "modified": 1797206400000
-    },
-    {
-      "_id": "fld_edge",
-      "_type": "request_group",
-      "parentId": "wrk_chatapp",
-      "name": "Edge cases",
-      "description": "Requests that should fail, with the expected answer. Useful for checking a deployment.",
-      "environment": {},
-      "metaSortKey": 14,
-      "created": 1797206400000,
-      "modified": 1797206400000
-    },
-    {
-      "_id": "req_edge_noauth",
-      "_type": "request",
-      "parentId": "fld_edge",
-      "name": "Rooms without a token → 401",
-      "method": "GET",
-      "url": "{{ _.base_url }}/api/rooms",
-      "body": {},
-      "headers": [
-        {
-          "name": "Accept",
-          "value": "application/json"
-        }
-      ],
-      "parameters": [],
-      "authentication": {},
-      "description": "Expect **401** `{message: \"Unauthenticated.\"}`.",
-      "metaSortKey": 15,
-      "settingEncodeUrl": true,
-      "settingFollowRedirects": "global",
-      "created": 1797206400000,
-      "modified": 1797206400000
-    },
-    {
-      "_id": "req_edge_badlogin",
-      "_type": "request",
-      "parentId": "fld_edge",
-      "name": "Wrong password → 422",
-      "method": "POST",
-      "url": "{{ _.base_url }}/api/login",
-      "body": {
-        "mimeType": "application/json",
-        "text": "{\n  \"email\": \"{{ _.email }}\",\n  \"password\": \"wrong-password\"\n}"
-      },
-      "headers": [
-        {
-          "name": "Accept",
-          "value": "application/json"
+            "_id": "req_login",
+            "_type": "request",
+            "parentId": "fld_auth",
+            "name": "Login",
+            "method": "POST",
+            "url": "{{ _.base_url }}/api/login",
+            "body": {
+                "mimeType": "application/json",
+                "text": "{\n  \"email\": \"{{ _.email }}\",\n  \"password\": \"{{ _.password }}\"\n}"
+            },
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "parameters": [],
+            "authentication": {},
+            "description": "**200** `{token, user}`; each call issues a new token (a new \"device\"). **422** \"The provided credentials are incorrect.\" for both a wrong password and an unknown email. The environment's `token` is read from this request's last response.",
+            "metaSortKey": 2,
+            "settingEncodeUrl": true,
+            "settingFollowRedirects": "global",
+            "created": 1797206400000,
+            "modified": 1797206400000
         },
         {
-          "name": "Content-Type",
-          "value": "application/json"
-        }
-      ],
-      "parameters": [],
-      "authentication": {},
-      "description": "Expect **422** with `errors.email`. Counts towards the 10-a-minute login limit.",
-      "metaSortKey": 16,
-      "settingEncodeUrl": true,
-      "settingFollowRedirects": "global",
-      "created": 1797206400000,
-      "modified": 1797206400000
-    },
-    {
-      "_id": "req_edge_toolong",
-      "_type": "request",
-      "parentId": "fld_edge",
-      "name": "Message too big to deliver → 422",
-      "method": "POST",
-      "url": "{{ _.base_url }}/api/rooms/{{ _.room_id }}/messages",
-      "body": {
-        "mimeType": "application/json",
-        "text": "{\n  \"message\": \"가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가\"\n}"
-      },
-      "headers": [
-        {
-          "name": "Accept",
-          "value": "application/json"
+            "_id": "req_me",
+            "_type": "request",
+            "parentId": "fld_auth",
+            "name": "Current user",
+            "method": "GET",
+            "url": "{{ _.base_url }}/api/me",
+            "body": {},
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "parameters": [],
+            "authentication": {
+                "type": "bearer",
+                "token": "{{ _.token }}",
+                "prefix": "Bearer"
+            },
+            "description": "**200** `{user: {id, name, email}}`. **401** without a valid token.",
+            "metaSortKey": 3,
+            "settingEncodeUrl": true,
+            "settingFollowRedirects": "global",
+            "created": 1797206400000,
+            "modified": 1797206400000
         },
         {
-          "name": "Content-Type",
-          "value": "application/json"
-        }
-      ],
-      "parameters": [],
-      "authentication": {
-        "type": "bearer",
-        "token": "{{ _.token }}",
-        "prefix": "Bearer"
-      },
-      "description": "Within 2,000 characters but over the 10 KB live limit. Expect **422** \"This message is too long to deliver…\".",
-      "metaSortKey": 17,
-      "settingEncodeUrl": true,
-      "settingFollowRedirects": "global",
-      "created": 1797206400000,
-      "modified": 1797206400000
-    },
-    {
-      "_id": "req_edge_socket",
-      "_type": "request",
-      "parentId": "fld_edge",
-      "name": "Malformed socket id → 422",
-      "method": "POST",
-      "url": "{{ _.base_url }}/api/broadcasting/auth",
-      "body": {
-        "mimeType": "application/x-www-form-urlencoded",
-        "params": [
-          {
-            "name": "socket_id",
-            "value": "abc"
-          },
-          {
-            "name": "channel_name",
-            "value": "private-chat.{{ _.room_id }}"
-          }
-        ]
-      },
-      "headers": [
-        {
-          "name": "Accept",
-          "value": "application/json"
+            "_id": "req_logout",
+            "_type": "request",
+            "parentId": "fld_auth",
+            "name": "Logout",
+            "method": "POST",
+            "url": "{{ _.base_url }}/api/logout",
+            "body": {},
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "parameters": [],
+            "authentication": {
+                "type": "bearer",
+                "token": "{{ _.token }}",
+                "prefix": "Bearer"
+            },
+            "description": "Revokes only the token used for this request. **200** `{message: \"Logged out\"}`. Run Login again afterwards.",
+            "metaSortKey": 4,
+            "settingEncodeUrl": true,
+            "settingFollowRedirects": "global",
+            "created": 1797206400000,
+            "modified": 1797206400000
         },
         {
-          "name": "Content-Type",
-          "value": "application/x-www-form-urlencoded"
-        }
-      ],
-      "parameters": [],
-      "authentication": {
-        "type": "bearer",
-        "token": "{{ _.token }}",
-        "prefix": "Bearer"
-      },
-      "description": "Expect **422** with `errors.socket_id`.",
-      "metaSortKey": 18,
-      "settingEncodeUrl": true,
-      "settingFollowRedirects": "global",
-      "created": 1797206400000,
-      "modified": 1797206400000
-    },
-    {
-      "_id": "req_edge_404",
-      "_type": "request",
-      "parentId": "fld_edge",
-      "name": "Unknown room → 404",
-      "method": "GET",
-      "url": "{{ _.base_url }}/api/rooms/999999/messages",
-      "body": {},
-      "headers": [
+            "_id": "fld_rooms",
+            "_type": "request_group",
+            "parentId": "wrk_chatapp",
+            "name": "Rooms",
+            "description": "Every signed-in user can see and create every room.",
+            "environment": {},
+            "metaSortKey": 5,
+            "created": 1797206400000,
+            "modified": 1797206400000
+        },
         {
-          "name": "Accept",
-          "value": "application/json"
-        }
-      ],
-      "parameters": [],
-      "authentication": {
-        "type": "bearer",
-        "token": "{{ _.token }}",
-        "prefix": "Bearer"
-      },
-      "description": "Expect **404** JSON.",
-      "metaSortKey": 19,
-      "settingEncodeUrl": true,
-      "settingFollowRedirects": "global",
-      "created": 1797206400000,
-      "modified": 1797206400000
-    },
-    {
-      "_id": "fld_health",
-      "_type": "request_group",
-      "parentId": "wrk_chatapp",
-      "name": "Health",
-      "description": "No authentication.",
-      "environment": {},
-      "metaSortKey": 20,
-      "created": 1797206400000,
-      "modified": 1797206400000
-    },
-    {
-      "_id": "req_health",
-      "_type": "request",
-      "parentId": "fld_health",
-      "name": "Health check",
-      "method": "GET",
-      "url": "{{ _.base_url }}/up",
-      "body": {},
-      "headers": [
+            "_id": "req_room_list",
+            "_type": "request",
+            "parentId": "fld_rooms",
+            "name": "List rooms",
+            "method": "GET",
+            "url": "{{ _.base_url }}/api/rooms?page=1",
+            "body": {},
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "parameters": [],
+            "authentication": {
+                "type": "bearer",
+                "token": "{{ _.token }}",
+                "prefix": "Bearer"
+            },
+            "description": "Newest first, 10 per page. **200** `{message, data: [{id, name, description, created_at}], meta: {current_page, per_page, total, last_page}}`. A page past the end returns an empty list.",
+            "metaSortKey": 6,
+            "settingEncodeUrl": true,
+            "settingFollowRedirects": "global",
+            "created": 1797206400000,
+            "modified": 1797206400000
+        },
         {
-          "name": "Accept",
-          "value": "application/json"
+            "_id": "req_room_create",
+            "_type": "request",
+            "parentId": "fld_rooms",
+            "name": "Create room",
+            "method": "POST",
+            "url": "{{ _.base_url }}/api/rooms",
+            "body": {
+                "mimeType": "application/json",
+                "text": "{\n  \"name\": \"Release planning\",\n  \"description\": \"Ship dates and blockers\"\n}"
+            },
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "parameters": [],
+            "authentication": {
+                "type": "bearer",
+                "token": "{{ _.token }}",
+                "prefix": "Bearer"
+            },
+            "description": "**201** `{message, data: {id, name, description, created_at}}`. name required, ≤ 255; description optional, ≤ 1,000 (blank becomes null). The environment's `room_id` is read from this request's last response.",
+            "metaSortKey": 7,
+            "settingEncodeUrl": true,
+            "settingFollowRedirects": "global",
+            "created": 1797206400000,
+            "modified": 1797206400000
+        },
+        {
+            "_id": "fld_messages",
+            "_type": "request_group",
+            "parentId": "wrk_chatapp",
+            "name": "Messages",
+            "description": "Reading and posting in a room. Posting also broadcasts `message.sent` on `private-chat.{room_id}`.",
+            "environment": {},
+            "metaSortKey": 8,
+            "created": 1797206400000,
+            "modified": 1797206400000
+        },
+        {
+            "_id": "req_msg_list",
+            "_type": "request",
+            "parentId": "fld_messages",
+            "name": "List messages",
+            "method": "GET",
+            "url": "{{ _.base_url }}/api/rooms/{{ _.room_id }}/messages",
+            "body": {},
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "parameters": [],
+            "authentication": {
+                "type": "bearer",
+                "token": "{{ _.token }}",
+                "prefix": "Bearer"
+            },
+            "description": "The room and its latest 50 messages, oldest first. **200** `{room: {id, name, description}, data: [{id, room_id, user: {id, name}, message, created_at}]}`. **404** for an unknown room.",
+            "metaSortKey": 9,
+            "settingEncodeUrl": true,
+            "settingFollowRedirects": "global",
+            "created": 1797206400000,
+            "modified": 1797206400000
+        },
+        {
+            "_id": "req_msg_send",
+            "_type": "request",
+            "parentId": "fld_messages",
+            "name": "Send message",
+            "method": "POST",
+            "url": "{{ _.base_url }}/api/rooms/{{ _.room_id }}/messages",
+            "body": {
+                "mimeType": "application/json",
+                "text": "{\n  \"message\": \"Hello everyone!\"\n}"
+            },
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "parameters": [],
+            "authentication": {
+                "type": "bearer",
+                "token": "{{ _.token }}",
+                "prefix": "Bearer"
+            },
+            "description": "**201** `{data: {id, room_id, user, message, created_at}}`. message required, ≤ 2,000 characters and must fit the 10 KB live-delivery limit (about 1,600 Korean characters or 800 emoji), else **422**. Limited to 60 a minute per user (**429**). Author and room come from the token and URL, never the body.",
+            "metaSortKey": 10,
+            "settingEncodeUrl": true,
+            "settingFollowRedirects": "global",
+            "created": 1797206400000,
+            "modified": 1797206400000
+        },
+        {
+            "_id": "fld_broadcasting",
+            "_type": "request_group",
+            "parentId": "wrk_chatapp",
+            "name": "Broadcasting",
+            "description": "What pusher-js calls before joining a private or presence channel. Sent form-encoded. Normally the browser does this; these requests let you inspect the signatures.",
+            "environment": {},
+            "metaSortKey": 11,
+            "created": 1797206400000,
+            "modified": 1797206400000
+        },
+        {
+            "_id": "req_auth_private",
+            "_type": "request",
+            "parentId": "fld_broadcasting",
+            "name": "Authorize message channel",
+            "method": "POST",
+            "url": "{{ _.base_url }}/api/broadcasting/auth",
+            "body": {
+                "mimeType": "application/x-www-form-urlencoded",
+                "params": [
+                    {
+                        "name": "socket_id",
+                        "value": "{{ _.socket_id }}"
+                    },
+                    {
+                        "name": "channel_name",
+                        "value": "private-chat.{{ _.room_id }}"
+                    }
+                ]
+            },
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/x-www-form-urlencoded"
+                }
+            ],
+            "parameters": [],
+            "authentication": {
+                "type": "bearer",
+                "token": "{{ _.token }}",
+                "prefix": "Bearer"
+            },
+            "description": "**200** `{auth: \"key:signature\"}`. **403** for an unknown room or channel. **422** for a malformed socket_id (format `digits.digits`).",
+            "metaSortKey": 12,
+            "settingEncodeUrl": true,
+            "settingFollowRedirects": "global",
+            "created": 1797206400000,
+            "modified": 1797206400000
+        },
+        {
+            "_id": "req_auth_presence",
+            "_type": "request",
+            "parentId": "fld_broadcasting",
+            "name": "Authorize presence channel",
+            "method": "POST",
+            "url": "{{ _.base_url }}/api/broadcasting/auth",
+            "body": {
+                "mimeType": "application/x-www-form-urlencoded",
+                "params": [
+                    {
+                        "name": "socket_id",
+                        "value": "{{ _.socket_id }}"
+                    },
+                    {
+                        "name": "channel_name",
+                        "value": "presence-room.{{ _.room_id }}"
+                    }
+                ]
+            },
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/x-www-form-urlencoded"
+                }
+            ],
+            "parameters": [],
+            "authentication": {
+                "type": "bearer",
+                "token": "{{ _.token }}",
+                "prefix": "Bearer"
+            },
+            "description": "Used for typing and \"who's here\". **200** `{auth, channel_data}`; channel_data is `{user_id, user_info: {id, name}}` for the token's owner.",
+            "metaSortKey": 13,
+            "settingEncodeUrl": true,
+            "settingFollowRedirects": "global",
+            "created": 1797206400000,
+            "modified": 1797206400000
+        },
+        {
+            "_id": "fld_edge",
+            "_type": "request_group",
+            "parentId": "wrk_chatapp",
+            "name": "Edge cases",
+            "description": "Requests that should fail, with the expected answer. Useful for checking a deployment.",
+            "environment": {},
+            "metaSortKey": 14,
+            "created": 1797206400000,
+            "modified": 1797206400000
+        },
+        {
+            "_id": "req_edge_noauth",
+            "_type": "request",
+            "parentId": "fld_edge",
+            "name": "Rooms without a token → 401",
+            "method": "GET",
+            "url": "{{ _.base_url }}/api/rooms",
+            "body": {},
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "parameters": [],
+            "authentication": {},
+            "description": "Expect **401** `{message: \"Unauthenticated.\"}`.",
+            "metaSortKey": 15,
+            "settingEncodeUrl": true,
+            "settingFollowRedirects": "global",
+            "created": 1797206400000,
+            "modified": 1797206400000
+        },
+        {
+            "_id": "req_edge_badlogin",
+            "_type": "request",
+            "parentId": "fld_edge",
+            "name": "Wrong password → 422",
+            "method": "POST",
+            "url": "{{ _.base_url }}/api/login",
+            "body": {
+                "mimeType": "application/json",
+                "text": "{\n  \"email\": \"{{ _.email }}\",\n  \"password\": \"wrong-password\"\n}"
+            },
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "parameters": [],
+            "authentication": {},
+            "description": "Expect **422** with `errors.email`. Counts towards the 10-a-minute login limit.",
+            "metaSortKey": 16,
+            "settingEncodeUrl": true,
+            "settingFollowRedirects": "global",
+            "created": 1797206400000,
+            "modified": 1797206400000
+        },
+        {
+            "_id": "req_edge_toolong",
+            "_type": "request",
+            "parentId": "fld_edge",
+            "name": "Message too big to deliver → 422",
+            "method": "POST",
+            "url": "{{ _.base_url }}/api/rooms/{{ _.room_id }}/messages",
+            "body": {
+                "mimeType": "application/json",
+                "text": "{\n  \"message\": \"가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가\"\n}"
+            },
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "parameters": [],
+            "authentication": {
+                "type": "bearer",
+                "token": "{{ _.token }}",
+                "prefix": "Bearer"
+            },
+            "description": "Within 2,000 characters but over the 10 KB live limit. Expect **422** \"This message is too long to deliver…\".",
+            "metaSortKey": 17,
+            "settingEncodeUrl": true,
+            "settingFollowRedirects": "global",
+            "created": 1797206400000,
+            "modified": 1797206400000
+        },
+        {
+            "_id": "req_edge_socket",
+            "_type": "request",
+            "parentId": "fld_edge",
+            "name": "Malformed socket id → 422",
+            "method": "POST",
+            "url": "{{ _.base_url }}/api/broadcasting/auth",
+            "body": {
+                "mimeType": "application/x-www-form-urlencoded",
+                "params": [
+                    {
+                        "name": "socket_id",
+                        "value": "abc"
+                    },
+                    {
+                        "name": "channel_name",
+                        "value": "private-chat.{{ _.room_id }}"
+                    }
+                ]
+            },
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/x-www-form-urlencoded"
+                }
+            ],
+            "parameters": [],
+            "authentication": {
+                "type": "bearer",
+                "token": "{{ _.token }}",
+                "prefix": "Bearer"
+            },
+            "description": "Expect **422** with `errors.socket_id`.",
+            "metaSortKey": 18,
+            "settingEncodeUrl": true,
+            "settingFollowRedirects": "global",
+            "created": 1797206400000,
+            "modified": 1797206400000
+        },
+        {
+            "_id": "req_edge_404",
+            "_type": "request",
+            "parentId": "fld_edge",
+            "name": "Unknown room → 404",
+            "method": "GET",
+            "url": "{{ _.base_url }}/api/rooms/999999/messages",
+            "body": {},
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "parameters": [],
+            "authentication": {
+                "type": "bearer",
+                "token": "{{ _.token }}",
+                "prefix": "Bearer"
+            },
+            "description": "Expect **404** JSON.",
+            "metaSortKey": 19,
+            "settingEncodeUrl": true,
+            "settingFollowRedirects": "global",
+            "created": 1797206400000,
+            "modified": 1797206400000
+        },
+        {
+            "_id": "fld_health",
+            "_type": "request_group",
+            "parentId": "wrk_chatapp",
+            "name": "Health",
+            "description": "No authentication.",
+            "environment": {},
+            "metaSortKey": 20,
+            "created": 1797206400000,
+            "modified": 1797206400000
+        },
+        {
+            "_id": "req_health",
+            "_type": "request",
+            "parentId": "fld_health",
+            "name": "Health check",
+            "method": "GET",
+            "url": "{{ _.base_url }}/up",
+            "body": {},
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "parameters": [],
+            "authentication": {},
+            "description": "Laravel's health route. **200** when the app boots.",
+            "metaSortKey": 21,
+            "settingEncodeUrl": true,
+            "settingFollowRedirects": "global",
+            "created": 1797206400000,
+            "modified": 1797206400000
+        },
+        {
+            "_id": "jar_chatapp",
+            "_type": "cookie_jar",
+            "parentId": "wrk_chatapp",
+            "name": "Default Jar",
+            "cookies": [],
+            "created": 1797206400000,
+            "modified": 1797206400000
         }
-      ],
-      "parameters": [],
-      "authentication": {},
-      "description": "Laravel's health route. **200** when the app boots.",
-      "metaSortKey": 21,
-      "settingEncodeUrl": true,
-      "settingFollowRedirects": "global",
-      "created": 1797206400000,
-      "modified": 1797206400000
-    },
-    {
-      "_id": "jar_chatapp",
-      "_type": "cookie_jar",
-      "parentId": "wrk_chatapp",
-      "name": "Default Jar",
-      "cookies": [],
-      "created": 1797206400000,
-      "modified": 1797206400000
-    }
-  ]
+    ]
 }
