@@ -394,3 +394,5 @@ Before migrating production:
 1. Back up the database.
 2. Preview the changes with `php artisan migrate --pretend`.
 3. Deploy code that works with **both** the old and new schema first, then migrate. Remove old columns in a later release.
+#   c h a t - a p p  
+ 
