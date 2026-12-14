@@ -1,0 +1,12 @@
+docker
+Dockerfile
+docker-compose.yml
+.env
+.env.docker.example
+tests
+scripts
+node_modules
+storage/logs
+.env.*
+# Dev-server pointer: if uploaded, production pages load scripts from localhost:5173 (blank page)
+public/hot
